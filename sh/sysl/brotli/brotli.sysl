@@ -240,7 +240,7 @@ compress_into(src: []const u8, dst: []u8, quality: int = DEFAULT_QUALITY,
 
     if out.len() > dst.len then return Err(Short(out.len()))
 
-    for i in 0..<out.len() do dst[i] = out.at(i)
+    for i in 0..<out.len() do dst[i] = out[i]
 
     Ok(out.len())
 end compress_into
