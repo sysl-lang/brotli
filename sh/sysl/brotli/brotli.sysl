@@ -148,7 +148,7 @@ struct Encoder
     // fixed slice it is, which is what `compress_into` turns into `Short`.
     push(*self, src: []const u8, dst: []u8, finish: bool) -> Result[Progress, Error]
         var available_in: usize = src.len
-        var next_in: *u8 = as_ptr(src)
+        var next_in: *const u8 = as_ptr(src)
         var available_out: usize = dst.len - self.written
         var next_out: *u8 = as_mut_ptr(dst[self.written..])
         var total_out: usize = 0
@@ -201,7 +201,7 @@ compress(src: []const u8, quality: int = DEFAULT_QUALITY, window: int = DEFAULT_
     var out: Buf[u8] = buf()
 
     var available_in: usize = src.len
-    var next_in: *u8 = as_ptr(src)
+    var next_in: *const u8 = as_ptr(src)
     var available_out: usize = 0
     var next_out: *u8 = null
     var total_out: usize = 0
@@ -265,7 +265,7 @@ struct Decoder
     // remaining input must be offered again after the destination is drained.
     push(*self, src: []const u8, dst: []u8, more: bool) -> Result[Progress, Error]
         var available_in: usize = src.len
-        var next_in: *u8 = as_ptr(src)
+        var next_in: *const u8 = as_ptr(src)
         var available_out: usize = dst.len - self.written
         var next_out: *u8 = as_mut_ptr(dst[self.written..])
         var total_out: usize = 0
@@ -320,7 +320,7 @@ decompress(src: []const u8, limit: usize) -> Result[Buf[u8], Error]
     var out: Buf[u8] = buf()
 
     var available_in: usize = src.len
-    var next_in: *u8 = as_ptr(src)
+    var next_in: *const u8 = as_ptr(src)
     var available_out: usize = 0
     var next_out: *u8 = null
     var total_out: usize = 0

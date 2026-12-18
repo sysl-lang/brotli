@@ -39,7 +39,7 @@ extern "BrotliEncoderSetParameter" encoder_set_parameter(state: *EncoderState, p
 // The one call that moves an encode along. `available_in`/`next_in` and `available_out`/`next_out`
 // are cursors the library advances, so both are read back after every call.
 extern "BrotliEncoderCompressStream" encoder_compress_stream(state: *EncoderState, op: int,
-                                                             available_in: *usize, next_in: **u8,
+                                                             available_in: *usize, next_in: **const u8,
                                                              available_out: *usize, next_out: **u8,
                                                              total_out: *usize) -> int
 
@@ -50,7 +50,7 @@ extern "BrotliEncoderHasMoreOutput" encoder_has_more_output(state: *EncoderState
 // Hands back the library's **own** buffer and the count in it, valid until the next call on the
 // state. Asking for output this way rather than through `next_out` is what lets a caller compress
 // without having sized anything, which is the whole of `compress` above.
-extern "BrotliEncoderTakeOutput" encoder_take_output(state: *EncoderState, size: *usize) -> *u8
+extern "BrotliEncoderTakeOutput" encoder_take_output(state: *EncoderState, size: *usize) -> *const u8
 
 // The largest a compressed stream can be for an input of this many bytes.
 extern "BrotliEncoderMaxCompressedSize" encoder_max_compressed_size(input_size: usize) -> usize
@@ -69,13 +69,13 @@ extern "BrotliDecoderSetParameter" decoder_set_parameter(state: *DecoderState, p
 // Answers a `DECODER_RESULT_*` rather than a boolean, which is the decoder's whole error surface:
 // the three non-error answers say what it is waiting for.
 extern "BrotliDecoderDecompressStream" decoder_decompress_stream(state: *DecoderState,
-                                                                 available_in: *usize, next_in: **u8,
+                                                                 available_in: *usize, next_in: **const u8,
                                                                  available_out: *usize, next_out: **u8,
                                                                  total_out: *usize) -> int
 
 extern "BrotliDecoderHasMoreOutput" decoder_has_more_output(state: *DecoderState) -> int
 
-extern "BrotliDecoderTakeOutput" decoder_take_output(state: *DecoderState, size: *usize) -> *u8
+extern "BrotliDecoderTakeOutput" decoder_take_output(state: *DecoderState, size: *usize) -> *const u8
 
 extern "BrotliDecoderIsFinished" decoder_is_finished(state: *DecoderState) -> int
 
