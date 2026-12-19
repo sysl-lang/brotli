@@ -82,7 +82,7 @@ extern "BrotliDecoderIsFinished" decoder_is_finished(state: *DecoderState) -> in
 extern "BrotliDecoderGetErrorCode" decoder_get_error_code(state: *DecoderState) -> int
 
 // Brotli's own sentence for an error code, as a static C string the caller does not own.
-extern "BrotliDecoderErrorString" decoder_error_string(code: int) -> *u8
+extern "BrotliDecoderErrorString" decoder_error_string(code: int) -> *const u8
 
 extern "BrotliDecoderVersion" decoder_version() -> u32
 
